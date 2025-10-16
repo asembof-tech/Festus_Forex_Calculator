@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Festus Forex Calculator</title>
+    <style>
+        :root {
+            --primary-blue: #1e3a8a;
+            --light-blue: #3b82f6;
+            --white: #ffffff;
+            --light-gray: #f8fafc;
+            --warning: #ef4444;
+            --success: #10b981;
+            --info: #3b82f6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-gray);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-blue), var(--light-blue));
+            color: var(--white);
+            padding: 25px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .calculator {
+            padding: 25px;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary-blue);
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--light-blue);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .form-row .input-group {
+            flex: 1;
+        }
+        
+        .calculate-btn {
+            background: linear-gradient(135deg, var(--primary-blue), var(--light-blue));
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .calculate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 8px;
+            background-color: var(--light-gray);
+            text-align: center;
+        }
+        
+        .result h2 {
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+        }
+        
+        .result-value {
+            font-size: 24px;
+            font-weight: 700;
+            margin: 15px 0;
+            color: var(--primary-blue);
+        }
+        
+        .risk-details {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .risk-item {
+            flex: 1;
+            min-width: 150px;
+            padding: 15px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .risk-label {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 5px;
+        }
+        
+        .risk-value {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--primary-blue);
+        }
+        
+        .warning {
+            color: var(--warning);
+            font-weight: 600;
+            margin-top: 15px;
+            padding: 12px;
+            background-color: rgba(239, 68, 68, 0.1);
+            border-radius: 8px;
+            border-left: 4px solid var(--warning);
+        }
+        
+        .success {
+            color: var(--success);
+            font-weight: 600;
+            margin-top: 15px;
+            padding: 12px;
+            background-color: rgba(16, 185, 129, 0.1);
+            border-radius: 8px;
+            border-left: 4px solid var(--success);
+        }
+        
+        .info {
+            color: var(--info);
+            font-weight: 600;
+            margin-top: 15px;
+            padding: 12px;
+            background-color: rgba(59, 130, 246, 0.1);
+            border-radius: 8px;
+            border-left: 4px solid var(--info);
+        }
+        
+        .info-box {
+            margin-top: 25px;
+            padding: 15px;
+            background-color: rgba(59, 130, 246, 0.1);
+            border-radius: 8px;
+            border-left: 4px solid var(--light-blue);
+        }
+        
+        .info-box h3 {
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 15px;
+            color: #64748b;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 600px) {
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .risk-details {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Forex Risk Calculator</h1>
+            <p class="subtitle">Calculate the perfect lot size to risk exactly 2% of your account</p>
+        </header>
+        
+        <div class="calculator">
+            <div class="input-group">
+                <label for="account-balance">Account Balance (USD)</label>
+                <input type="number" id="account-balance" placeholder="Enter your account balance" min="0" step="0.01" value="100">
+            </div>
+            
+            <div class="form-row">
+                <div class="input-group">
+                    <label for="entry-price">Entry Price</label>
+                    <input type="number" id="entry-price" placeholder="Entry price" min="0" step="0.00001" value="1.15910">
+                </div>
+                
+                <div class="input-group">
+                    <label for="stop-loss">Stop Loss (SL)</label>
+                    <input type="number" id="stop-loss" placeholder="Stop loss price" min="0" step="0.00001" value="1.15677">
+                </div>
+                
+                <div class="input-group">
+                    <label for="take-profit">Take Profit (TP)</label>
+                    <input type="number" id="take-profit" placeholder="Take profit price" min="0" step="0.00001" value="1.16290">
+                </div>
+            </div>
+            
+            <div class="input-group">
+                <label for="trade-direction">Trade Direction</label>
+                <select id="trade-direction">
+                    <option value="long">Long (Buy)</option>
+                    <option value="short">Short (Sell)</option>
+                </select>
+            </div>
+            
+            <button class="calculate-btn" id="calculate">Calculate Lot Size</button>
+            
+            <div class="result">
+                <h2>Recommended Lot Size</h2>
+                <div class="result-value" id="lot-size">-</div>
+                
+                <div class="risk-details">
+                    <div class="risk-item">
+                        <div class="risk-label">Risk Amount (2%)</div>
+                        <div class="risk-value" id="risk-amount">-</div>
+                    </div>
+                    <div class="risk-item">
+                        <div class="risk-label">Stop Loss (Pips)</div>
+                        <div class="risk-value" id="sl-pips">-</div>
+                    </div>
+                    <div class="risk-item">
+                        <div class="risk-label">Take Profit (Pips)</div>
+                        <div class="risk-value" id="tp-pips">-</div>
+                    </div>
+                </div>
+                
+                <div id="risk-message"></div>
+            </div>
+            
+            <div class="info-box">
+                <h3>How It Works</h3>
+                <p>This calculator determines the optimal lot size to risk exactly 2% of your account based on your stop loss distance.</p>
+                <p><strong>Note:</strong> Your broker uses 0.01 to 1.0 lot sizes, where:</p>
+                <ul style="margin-left: 20px; margin-top: 8px;">
+                    <li>0.01 lot = $1 per 10 pips</li>
+                    <li>0.10 lot = $10 per 10 pips</li>
+                    <li>1.00 lot = $100 per 10 pips</li>
+                </ul>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Designed for Festus Asembo | Forex Risk Calculator</p>
+        </footer>
+    </div>
+
+    <script>
+        document.getElementById('calculate').addEventListener('click', function() {
+            // Get input values
+            const accountBalance = parseFloat(document.getElementById('account-balance').value);
+            const entryPrice = parseFloat(document.getElementById('entry-price').value);
+            const stopLoss = parseFloat(document.getElementById('stop-loss').value);
+            const takeProfit = parseFloat(document.getElementById('take-profit').value);
+            const tradeDirection = document.getElementById('trade-direction').value;
+            
+            // Validation
+            if (!accountBalance || !entryPrice || !stopLoss || !takeProfit) {
+                alert('Please fill in all fields with valid numbers');
+                return;
+            }
+            
+            if (accountBalance <= 0) {
+                alert('Account balance must be greater than 0');
+                return;
+            }
+            
+            // Calculate stop loss and take profit distances in pips
+            let stopLossPips, takeProfitPips;
+            if (tradeDirection === 'long') {
+                stopLossPips = (entryPrice - stopLoss) * 10000; // Assuming 4 decimal places
+                takeProfitPips = (takeProfit - entryPrice) * 10000; // Assuming 4 decimal places
+            } else {
+                stopLossPips = (stopLoss - entryPrice) * 10000; // Assuming 4 decimal places
+                takeProfitPips = (entryPrice - takeProfit) * 10000; // Assuming 4 decimal places
+            }
+            
+            if (stopLossPips <= 0) {
+                alert('Invalid stop loss. For long positions, stop loss must be below entry. For short positions, stop loss must be above entry.');
+                return;
+            }
+            
+            if (takeProfitPips <= 0) {
+                alert('Invalid take profit. For long positions, take profit must be above entry. For short positions, take profit must be below entry.');
+                return;
+            }
+            
+            // Calculate risk amount (2% of account)
+            const riskAmount = accountBalance * 0.02;
+            
+            // Calculate value per pip based on stop loss distance
+            // Since 10 pips with 0.01 lot = $1, then 1 pip with 0.01 lot = $0.1
+            const valuePerPipFor001 = 0.1;
+            
+            // Calculate required lot size to risk exactly 2%
+            let lotSize = riskAmount / (stopLossPips * valuePerPipFor001);
+            
+            // Round to nearest 0.01
+            lotSize = Math.round(lotSize * 100) / 100;
+            
+            // Calculate actual risk with the selected lot size
+            const actualRisk = lotSize * stopLossPips * valuePerPipFor001;
+            const actualRiskPercent = (actualRisk / accountBalance) * 100;
+            
+            // Update display elements
+            const lotSizeElement = document.getElementById('lot-size');
+            const riskAmountElement = document.getElementById('risk-amount');
+            const slPipsElement = document.getElementById('sl-pips');
+            const tpPipsElement = document.getElementById('tp-pips');
+            const riskMessageElement = document.getElementById('risk-message');
+            
+            // Update risk details
+            riskAmountElement.textContent = '$' + riskAmount.toFixed(2);
+            slPipsElement.textContent = stopLossPips.toFixed(1) + ' pips';
+            tpPipsElement.textContent = takeProfitPips.toFixed(1) + ' pips';
+            
+            // Check if lot size is within broker's range and risk is within 2%
+            if (lotSize < 0.01) {
+                // Even minimum lot size would risk more than 2%
+                const minLotRisk = 0.01 * stopLossPips * valuePerPipFor001;
+                const minLotRiskPercent = (minLotRisk / accountBalance) * 100;
+                
+                lotSizeElement.textContent = '0.01 (Minimum)';
+                riskMessageElement.innerHTML = `<div class="warning">Warning: Even with the minimum lot size (0.01), you would risk $${minLotRisk.toFixed(2)} (${minLotRiskPercent.toFixed(2)}% of your account). Consider a wider stop loss or smaller position.</div>`;
+            } else if (lotSize > 1.0) {
+                // Maximum lot size would risk less than 2%
+                const maxLotRisk = 1.0 * stopLossPips * valuePerPipFor001;
+                const maxLotRiskPercent = (maxLotRisk / accountBalance) * 100;
+                
+                lotSizeElement.textContent = '1.00 (Maximum)';
+                riskMessageElement.innerHTML = `<div class="info">Note: With the maximum lot size (1.00), you would risk $${maxLotRisk.toFixed(2)} (${maxLotRiskPercent.toFixed(2)}% of your account). Consider increasing your account size for larger positions.</div>`;
+            } else {
+                // Lot size is within range
+                lotSizeElement.textContent = lotSize.toFixed(2);
+                
+                if (Math.abs(actualRiskPercent - 2) < 0.01) {
+                    riskMessageElement.innerHTML = `<div class="success">Perfect! This lot size will risk exactly 2% of your account ($${actualRisk.toFixed(2)}).</div>`;
+                } else {
+                    riskMessageElement.innerHTML = `<div class="info">This lot size will risk $${actualRisk.toFixed(2)} (${actualRiskPercent.toFixed(2)}% of your account).</div>`;
+                }
+            }
+        });
+
+        // Calculate on page load with example values
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('calculate').click();
+        });
+    </script>
+</body>
+</html>
